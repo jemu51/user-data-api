@@ -1,12 +1,20 @@
 import { Request, Response, NextFunction } from 'express';
 import { RateLimiter } from './rateLimiter';
 
-const rateLimiter = new RateLimiter();
+let rateLimiter: RateLimiter | null = null;
+
+const getRateLimiter = (): RateLimiter => {
+  if (!rateLimiter) {
+    rateLimiter = new RateLimiter();
+  }
+  return rateLimiter;
+};
 
 export const rateLimitMiddleware = (req: Request, res: Response, next: NextFunction): void => {
-  if (!rateLimiter.isAllowed()) {
-    const remaining = rateLimiter.getRemainingRequests();
-    const resetTimes = rateLimiter.getResetTimes();
+  const limiter = getRateLimiter();
+  if (!limiter.isAllowed()) {
+    const remaining = limiter.getRemainingRequests();
+    const resetTimes = limiter.getResetTimes();
 
     res.status(429).json({
       error: 'Rate Limit Exceeded',

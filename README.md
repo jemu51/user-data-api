@@ -167,7 +167,67 @@ The API implements sophisticated rate limiting:
 
 ## Testing
 
-### Using Postman or curl
+The project includes comprehensive automated testing with Jest. For detailed testing documentation, see [TESTING.md](./TESTING.md).
+
+### Quick Start
+
+```bash
+# Run all tests
+pnpm test
+
+# Run tests in watch mode
+pnpm test:watch
+
+# Run tests with coverage report
+pnpm test:coverage
+
+# Run only unit tests
+pnpm test:unit
+
+# Run only integration tests
+pnpm test:integration
+```
+
+### Test Coverage
+
+The test suite provides comprehensive coverage:
+
+- **Unit Tests**: Individual component testing (90%+ coverage)
+- **Integration Tests**: Full API endpoint testing
+- **Simple Tests**: Basic functionality verification
+- **Error Scenarios**: All error paths tested
+- **Edge Cases**: Boundary conditions covered
+
+### Test Structure
+
+```
+tests/
+├── setup.ts                 # Global test configuration
+├── simple.test.ts           # Basic functionality tests
+├── utils/
+│   └── testHelpers.ts      # Test utility functions
+├── unit/
+│   ├── cache.test.ts        # LRU cache tests
+│   ├── rateLimiter.test.ts  # Rate limiting tests
+│   ├── queue.test.ts        # Async queue tests
+│   ├── userService.test.ts  # User service tests
+│   └── middleware.test.ts   # Middleware tests
+└── integration/
+    └── api.test.ts          # API integration tests
+```
+
+### Key Features Tested
+
+- **LRU Cache**: TTL, statistics, background cleanup
+- **Rate Limiting**: Burst and minute limits, reset times
+- **Async Queue**: FIFO processing, concurrency handling
+- **User Service**: Caching, user creation, performance tracking
+- **API Endpoints**: All CRUD operations, error handling
+- **Middleware**: Rate limiting, response time logging
+
+### Manual Testing
+
+#### Using Postman or curl
 
 1. **Test Caching Effect:**
    ```bash
@@ -196,7 +256,7 @@ The API implements sophisticated rate limiting:
      -d '{"name": "Test User", "email": "test@example.com"}'
    ```
 
-### Performance Testing
+#### Performance Testing
 
 1. **Concurrent Requests:**
    ```bash

@@ -10,12 +10,25 @@ export class AsyncQueue {
   private queue: QueueItem[] = [];
   private processing = false;
   private readonly delay = 200; // 200ms delay for database simulation
+  private autoProcess = true; // For testing purposes
 
   async add(id: number): Promise<User> {
     return new Promise((resolve, reject) => {
       this.queue.push({ id, resolve, reject });
-      this.processQueue();
+      if (this.autoProcess) {
+        this.processQueue();
+      }
     });
+  }
+
+  // For testing purposes - disable auto-processing
+  setAutoProcess(auto: boolean): void {
+    this.autoProcess = auto;
+  }
+
+  // For testing purposes - manually start processing
+  startProcessing(): void {
+    this.processQueue();
   }
 
   private async processQueue(): Promise<void> {
